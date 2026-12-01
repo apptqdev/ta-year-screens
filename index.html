@@ -557,8 +557,8 @@ const TAKEOVERS = [
   { date: '2026-11-18', at: '10:55', minutes: 25, kind: 'effort' }, // 10:55 to 11:20
   { date: '2026-11-18', at: '13:05', minutes: 25, kind: 'effort' }, // 13:05 to 13:30
   { date: '2026-11-11', at: '10:59', minutes: 4, text: 'Two minutes\u2019 silence', sub: 'We will remember them', kind: 'remembrance' }, // Armistice Day, 10:59 to 11:03
-  // 10 Days of Christmas teaser (Adam, 27 Nov 2026): for one minute a snowy scene fills all three TVs and Santa flies
-  // left to right towing a "Coming Soon" banner. School days 30 Nov to 4 Dec, every 5 minutes before Line Up (07:30 to 08:10),
+  // 10 Days of Christmas teaser (Adam, 27 Nov 2026): for one minute a snowy scene fills all three TVs. Since 1 Dec 2026
+  // it is the baubles video (each bauble opens to show that day's activity), which replaced Santa's "Coming Soon" banner. School days 30 Nov to 4 Dec, every 5 minutes before Line Up (07:30 to 08:10),
   // at break 1 (10:55 to 11:15) and at lunch (13:05 to 13:25), all finishing before the lessons screens at 11:20 and 13:30.
   { date: '2026-11-27', at: '14:55', minutes: 65, kind: 'xmasteaser', text: '10 Days of Christmas' }, // Adam, 27 Nov 2026: play it on a loop until 16:00 today
   ...['07:30', '07:35', '07:40', '07:45', '07:50', '07:55', '08:00', '08:05', '08:10', '10:55', '11:00', '11:05', '11:10', '11:15', '13:05', '13:10', '13:15', '13:20', '13:25'].map(at => ({ from: '2026-11-30', to: '2026-12-04', at, minutes: 1, kind: 'xmasteaser', text: '10 Days of Christmas' })),
@@ -589,8 +589,8 @@ async function syncClock() {
   if (lo <= hi && isFinite(lo) && isFinite(hi) && Math.abs((lo + hi) / 2) < 6 * 3600e3) clockOffset = Math.round((lo + hi) / 2);
 }
 syncClock(); setInterval(syncClock, 3600e3);
-// The 10 Days of Christmas teaser scene. All three TVs draw the same 4320x2040 world (the TVs side by side, as on the
-// wall) and each shows only its own part of it, so Santa leaves one screen and appears on the next.
+// The 10 Days of Christmas scene. All three TVs draw the same 4320x2040 world (the TVs side by side, as on the
+// wall) and each shows only its own part of it.
 const XT_VIEW = { left: '60 60 1080 1920', '': '1200 480 1920 1080', right: '3180 60 1080 1920' };
 const XT_RECT = { left: [60, 1140], '': [1200, 3120], right: [3180, 4260] };
 const XT_DEFS = `<linearGradient id="xt-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a22"/><stop offset=".55" stop-color="#13265a"/><stop offset="1" stop-color="#2c4f8a"/></linearGradient>
@@ -599,43 +599,89 @@ const XT_DEFS = `<linearGradient id="xt-sky" x1="0" y1="0" x2="0" y2="1"><stop o
 <linearGradient id="xt-snow2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfdcf0"/><stop offset="1" stop-color="#8fa7cc"/></linearGradient>`;
 const XT_TREE = '<path d="M0-260 L70-150 H40 L100-60 H60 L130 40 H-130 L-60-60 H-100 L-40-150 H-70Z" fill="#1d5a3a"/><path d="M0-260 L50-182 Q0-170 -50-182Z M-22-150 Q0-138 40-150 L60-118 Q0-104 -60-118Z M-40-60 Q10-46 60-60 L88-24 Q0-6 -88-24Z" fill="#f4f8ff"/><rect x="-16" y="40" width="32" height="40" fill="#4a2f1b"/>';
 const XT_HOUSE = '<rect x="-110" y="-120" width="220" height="140" fill="#2a2f45"/><path d="M-140-110 L0-220 L140-110Z" fill="#f4f8ff"/><rect x="-80" y="-80" width="50" height="50" fill="#ffcf6b"/><rect x="30" y="-80" width="50" height="50" fill="#ffcf6b"/><rect x="-20" y="-40" width="40" height="60" fill="#E0AA2E"/><rect x="60" y="-215" width="30" height="70" fill="#2a2f45"/><rect x="54" y="-225" width="42" height="14" fill="#f4f8ff"/>';
-const XT_DEER = '<ellipse cx="0" cy="0" rx="62" ry="26" fill="#8B5A2B"/><ellipse cx="-10" cy="8" rx="40" ry="14" fill="#C49A6C"/><path d="M48-12 L78-52 L92-46 L66-6Z" fill="#8B5A2B"/><ellipse cx="96" cy="-56" rx="24" ry="14" fill="#8B5A2B"/><circle cx="118" cy="-54" r="7" fill="#E53935"/><circle cx="94" cy="-60" r="3.5" fill="#111"/><path d="M86-68 L78-104 M80-92 L64-104 M84-82 L70-88 M96-68 L104-102 M102-90 L118-100" stroke="#5D3A1A" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M-62-6 L-80-18" stroke="#EFE7DA" stroke-width="8" stroke-linecap="round"/><g class="xt-legs" stroke="#6B4423" stroke-width="9" stroke-linecap="round"></g><rect x="-30" y="-28" width="12" height="56" rx="4" fill="#C62828"/><circle cx="-24" cy="-34" r="7" fill="#F2CF7A"/>';
-const XT_SLEIGH = '<path d="M-20 60 Q-40 60 -40 40" stroke="#E0AA2E" stroke-width="8" fill="none"/><path d="M-30 62 H300 Q340 62 350 30" stroke="#E0AA2E" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M0 40 L20-40 H120 Q140-40 140-20 V0 H260 Q300 0 300-50 L320-60 Q330 40 270 44 H10Z" fill="#C62828"/><path d="M20-40 H120 Q140-40 140-20 V0 H260" stroke="#E0AA2E" stroke-width="6" fill="none"/><ellipse cx="200" cy="-10" rx="70" ry="28" fill="#6B3E1F"/><rect x="170" y="-50" width="60" height="44" rx="8" fill="#2E7D32"/><rect x="196" y="-50" width="8" height="44" fill="#F2CF7A"/><ellipse cx="90" cy="-62" rx="44" ry="40" fill="#D32F2F"/><circle cx="96" cy="-118" r="26" fill="#F5C9A8"/><path d="M70-110 Q96-60 122-110 Q110-96 96-98 Q82-96 70-110Z" fill="#FAFAFA"/><path d="M70-124 Q90-170 130-150 L140-124Z" fill="#D32F2F"/><circle cx="142" cy="-150" r="10" fill="#FAFAFA"/><rect x="66" y="-130" width="78" height="12" rx="6" fill="#FAFAFA"/><circle cx="104" cy="-120" r="3" fill="#111"/><path d="M120-70 L170-90" stroke="#D32F2F" stroke-width="16" stroke-linecap="round"/><circle cx="172" cy="-92" r="9" fill="#FAFAFA"/>';
 const XT_FONT = "'Mountains of Christmas', Georgia, serif";
-const XT_T0 = 1, XT_SPEED = 520, XT_BL = 1250;
-const xtPathX = t => -300 + (t - XT_T0) * XT_SPEED, xtPathY = x => 1060 - 120 * Math.sin(x / 4320 * Math.PI) + 22 * Math.sin(x / 420);
-const xtPassed = sx => XT_T0 + (sx + 1900) / XT_SPEED; // when the end of the banner has left the screen whose right edge is sx
+// The 10 Days of Christmas baubles (Adam, 1 Dec 2026, approved by the Headteacher): ten numbered baubles drop in across
+// the three TVs (days 1-3 left, 4-7 centre, 8-10 right). In turn each one splits open and a card shows the day, the date
+// and Mark's activity, then the bauble keeps a small date label. About 54 seconds, then the last frame holds.
+const XB_DAYS = [ // [date, activity lines, detail lines, short label]
+  ['Monday 7 December', ['Write Your Letter', 'to Santa'], [], 'Letter to Santa'],
+  ['Tuesday 8 December', ['Christmas Sweets', 'in a Jar'], [], 'Sweets in a Jar'],
+  ['Wednesday 9 December', ['Wonderful', 'Wednesday'], ['Be in school for', '2 extra raffle tickets'], 'Wonderful Wednesday'],
+  ['Thursday 10 December', ['Mufti Day'], ['£1 to House Charities'], 'Mufti Day'],
+  ['Friday 11 December', ['Fabulous', 'Fun Friday'], [], 'Fun Friday'],
+  ['Monday 14 December', ['Mad Monday', 'Christmas Quiz'], [], 'Christmas Quiz'],
+  ['Tuesday 15 December', ['Terrific Tuesday'], ['Be in school for 2 extra raffle tickets'], 'Terrific Tuesday'],
+  ['Wednesday 16 December', ['Christmas Jumper', 'Day & Dinner'], [], 'Jumper Day & Dinner'],
+  ['Thursday 17 December', ['Santa’s Special', 'Present Delivery'], [], 'Santa’s Presents'],
+  ['Friday 18 December', ['Taskmaster'], ['Grand Draw · Half Day'], 'Taskmaster'],
+];
+const XB_COL = [['#E53935', '#8E1616'], ['#F2C14E', '#9A6A10'], ['#43A047', '#1B5E20'], ['#3D7BD9', '#173E80'], ['#D7DEE8', '#7C8AA0'], ['#8E5BD0', '#43207A'], ['#E53935', '#8E1616'], ['#F2C14E', '#9A6A10'], ['#43A047', '#1B5E20'], ['#3D7BD9', '#173E80']];
+const XB_POS = [[300, 520, 135, 0], [820, 800, 135, 0], [560, 1100, 135, 0], [1540, 760, 100, 1], [1930, 840, 100, 1], [2320, 760, 100, 1], [2710, 840, 100, 1], [3500, 520, 135, 2], [4020, 800, 135, 2], [3760, 1100, 135, 2]];
+const XB_SC = [[60, 60, 1080, 1920], [1200, 480, 1920, 1080], [3180, 60, 1080, 1920]];
+const XB_INTRO = 3.2, XB_D = 4.6, XB_END = XB_INTRO + 10 * XB_D, XB_LEN = XB_END + 5;
+const xbEsc = s => s.replace(/&/g, '&amp;'), xbCl = v => Math.max(0, Math.min(1, v)), xbEase = v => 1 - Math.pow(1 - xbCl(v), 3);
+const xbBack = v => { v = xbCl(v); return 1 + 2.7 * Math.pow(v - 1, 3) + 1.7 * Math.pow(v - 1, 2); };
 function xmasTeaser(box, side, t) {
   if (!box._xt || box._xt.side !== side) {
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const [x0, x1] = XT_RECT[side] || XT_RECT[''], inView = x => x > x0 - 60 && x < x1 + 60;
+    const [x0, x1] = XT_RECT[side] || XT_RECT[''], inView = x => x > x0 - 300 && x < x1 + 300;
     const stars = [], flakes = [];
     for (let i = 0; i < 260; i++) { const x = rnd() * 4320, y = rnd() * 1300, r = 1.5 + rnd() * 3.5, p = rnd() * 6; if (inView(x)) stars.push([x, y, r, p]); }
     for (let i = 0; i < 420; i++) { const f = [rnd() * 4320, rnd() * 2040, 2 + rnd() * 7, 40 + rnd() * 90, rnd() * 6]; if (inView(f[0])) flakes.push(f); }
     const put = (art, x, y, sc) => `<g transform="translate(${x},${y}) scale(${sc})">${art}</g>`;
     const far = [[200, 1520, .8], [380, 1500, .6], [1350, 1500, .7], [1700, 1490, .55], [2900, 1480, .65], [3400, 1480, .7], [3600, 1470, .5], [4100, 1440, .75]].map(a => put(XT_TREE, ...a)).join('')
-      + put(XT_HOUSE, 2250, 1500, .9) + put(XT_HOUSE, 2560, 1490, .7) + put(XT_HOUSE, 900, 1540, .8);
+      + put(XT_HOUSE, 3950, 1470, .8) + put(XT_HOUSE, 900, 1540, .8);
     const near = [[150, 1760, 1.3], [1000, 1700, 1.1], [1260, 1700, 1], [3050, 1690, 1.1], [3300, 1680, 1.3], [4200, 1700, 1.2]].map(a => put(XT_TREE, ...a)).join('');
-    const logo = (x, y) => `<image href="media/ta-logo.png" x="${x}" y="${y}" width="320" height="120" preserveAspectRatio="xMinYMin meet" style="filter:invert(1)" opacity=".9"/>`;
-    const deer = [[520, 26], [670, 0], [820, 26], [970, 0]].map(([dx, dy]) => `<g class="xt-deer" data-x="${dx - 60}" data-y="${dy - 60}">${XT_DEER}</g>`).join('');
-    box.innerHTML = `<svg viewBox="${XT_VIEW[side] || XT_VIEW['']}" preserveAspectRatio="xMidYMid slice" aria-label="10 Days of Christmas, coming soon"><defs>${XT_DEFS}</defs>
+    const logo = (x, y) => `<image href="media/ta-logo.png" x="${x}" y="${y}" width="320" height="110" preserveAspectRatio="xMinYMin meet" style="filter:invert(1)" opacity=".9"/>`;
+    const sh = 'filter="url(#xb-sh)"', ar = 'font-family="Arial, sans-serif" font-weight="700"', ch = `font-family="${XT_FONT}" font-weight="700"`;
+    const baubles = XB_POS.map(([x, y, r], i) => {
+      const body = `<circle r="${r}" fill="url(#xb-g${i})"/><path d="M${-r} ${-r * .12} Q0 ${r * .1} ${r} ${-r * .12} L${r} ${r * .12} Q0 ${r * .34} ${-r} ${r * .12}Z" fill="#fff" opacity=".35"/>`
+        + `<path d="${Array.from({ length: 9 }, (_, k) => (k ? 'L' : 'M') + (-r * .85 + k * r * .2125).toFixed(1) + ' ' + (k % 2 ? r * .16 : r * .02).toFixed(1)).join(' ')}" stroke="#fff" stroke-width="${r * .05}" fill="none" opacity=".85"/>`
+        + `<ellipse cx="${-r * .38}" cy="${-r * .42}" rx="${r * .22}" ry="${r * .12}" fill="#fff" opacity=".55" transform="rotate(-35 ${-r * .38} ${-r * .42})"/>`;
+      const cap = `<rect x="${-r * .22}" y="${-r * 1.12}" width="${r * .44}" height="${r * .24}" rx="${r * .05}" fill="#C9B27A" stroke="#8C7440" stroke-width="3"/><circle cy="${-r * 1.2}" r="${r * .09}" fill="none" stroke="#C9B27A" stroke-width="${r * .04}"/>`;
+      const [date, , , short] = XB_DAYS[i];
+      return `<g class="xb-b"><path class="xb-rib" stroke="#E0AA2E" stroke-width="5" fill="none"/><g class="xb-ball"><g class="xb-bot"><g clip-path="url(#xb-cb)">${body}</g></g><g class="xb-top"><g clip-path="url(#xb-ct)">${body}</g>${cap}</g>`
+        + `<text class="xb-num" text-anchor="middle" y="${r * .18}" ${ch} font-size="${r * .95}" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width="3">${i + 1}</text></g></g>`
+        + `<g class="xb-tag" opacity="0" text-anchor="middle" ${sh}><text x="${x}" y="${y + r * 1.18 + 34}" ${ar} font-size="34" letter-spacing="3" fill="#F2CF7A">${date.slice(0, 3).toUpperCase()} ${date.match(/\d+/)[0]} DEC</text>`
+        + `<text x="${x}" y="${y + r * 1.18 + 84}" ${ch} font-size="46" fill="#fff">${xbEsc(short)}</text></g>`;
+    }).join('');
+    const cards = XB_POS.map(([, , , s], i) => {
+      const wide = s === 1, w = wide ? 1500 : 940, hh = wide ? 820 : 1000, [date, act, det] = XB_DAYS[i];
+      const as = wide ? 128 : 110, lines = act.length + det.length;
+      let y = -((70 + 70 + act.length * as * 1.02 + det.length * 62) / 2) + 30, out = '';
+      out += `<rect x="-150" y="${y - 30}" width="300" height="70" rx="35" fill="${XB_COL[i][1]}"/><text y="${y + 18}" ${ar} font-size="44" letter-spacing="8" fill="#fff">DAY ${i + 1}</text>`;
+      y += 120; out += `<text y="${y}" ${ar} font-size="56" fill="#F2CF7A">${date}</text>`;
+      y += 30; act.forEach(l => { y += as * 1.02; out += `<text y="${y - as * .18}" ${ch} font-size="${as}" fill="#fff">${xbEsc(l)}</text>`; });
+      y += 20; det.forEach(l => { y += 62; out += `<text y="${y - 10}" ${ar} font-size="50" fill="#dfe8ff">${xbEsc(l)}</text>`; });
+      return `<g class="xb-card" opacity="0" text-anchor="middle"><rect x="${-w / 2}" y="${-hh / 2}" width="${w}" height="${hh}" rx="56" fill="url(#xb-card)" stroke="#E0AA2E" stroke-width="10" filter="url(#xb-glow)"/>${out}</g>`;
+    }).join('');
+    const defs = `<clipPath id="xb-ct"><rect x="-400" y="-400" width="800" height="400"/></clipPath><clipPath id="xb-cb"><rect x="-400" y="0" width="800" height="400"/></clipPath>
+<linearGradient id="xb-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173068"/><stop offset="1" stop-color="#0d1b44"/></linearGradient>
+<filter id="xb-sh" x="-20%" y="-40%" width="140%" height="180%"><feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity=".8"/></filter>
+<filter id="xb-glow" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="0" stdDeviation="40" flood-color="#F2CF7A" flood-opacity=".4"/></filter>`
+      + XB_COL.map((c, i) => `<radialGradient id="xb-g${i}" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".18" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></radialGradient>`).join('');
+    box.innerHTML = `<svg viewBox="${XT_VIEW[side] || XT_VIEW['']}" preserveAspectRatio="xMidYMid slice" aria-label="10 Days of Christmas"><defs>${XT_DEFS}${defs}</defs>
 <rect width="4320" height="2040" fill="url(#xt-sky)"/><g class="xt-stars">${stars.map(([x, y, r, p]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" data-p="${p}"/>`).join('')}</g>
 <circle cx="700" cy="420" r="360" fill="url(#xt-glow)"/><circle cx="700" cy="420" r="120" fill="#fdf3d2"/><circle cx="660" cy="390" r="22" fill="#efe2b8"/><circle cx="740" cy="460" r="14" fill="#efe2b8"/>
 <path d="M0 1560 Q500 1380 1100 1500 T2200 1460 T3300 1480 T4320 1400 V2040 H0Z" fill="url(#xt-snow2)"/>${far}
 <path d="M0 1700 Q600 1560 1300 1660 T2600 1640 T3600 1600 T4320 1640 V2040 H0Z" fill="url(#xt-snow)"/>${near}
-${logo(1260, 520)}${logo(120, 110)}${logo(3240, 110)}
-<g class="xt-cap" data-at="${xtPassed(1140)}" fill="#fff" text-anchor="middle"><text x="600" y="1090" font-family="${XT_FONT}" font-weight="700" font-size="120">10 treats</text><text x="600" y="1170" font-family="Arial, sans-serif" font-weight="700" font-size="56" fill="#F2CF7A" letter-spacing="4">FOR 10 SCHOOL DAYS</text></g>
-<g class="xt-cap" data-at="${xtPassed(3120)}" fill="#fff" text-anchor="middle"><text x="2160" y="720" font-family="Arial, sans-serif" font-weight="700" font-size="44" fill="#F2CF7A" letter-spacing="12">★ TORQUAY ACADEMY PRESENTS ★</text>
- <text x="2160" y="920" font-family="${XT_FONT}" font-weight="700" font-size="190">10 Days of Christmas</text>
- <rect x="1810" y="990" width="700" height="110" rx="55" fill="#C62828" stroke="#E0AA2E" stroke-width="6"/><text x="2160" y="1070" font-family="Arial, sans-serif" font-weight="700" font-size="66" letter-spacing="6">COMING SOON</text></g>
-<g class="xt-cap" data-at="${xtPassed(4260)}" fill="#fff" text-anchor="middle"><text x="3720" y="1040" font-family="Arial, sans-serif" font-weight="700" font-size="56" fill="#F2CF7A" letter-spacing="4">STARTS</text><text x="3720" y="1160" font-family="${XT_FONT}" font-weight="700" font-size="104">Monday 7 December</text></g>
-<g class="xt-team"><path class="xt-rope" stroke="#E0AA2E" stroke-width="5" fill="none"/><path class="xt-ban" fill="#C62828" stroke="#E0AA2E" stroke-width="8"/><path class="xt-mid" id="xt-mid-${side || 'c'}" fill="none"/>
- <text font-family="${XT_FONT}" font-weight="700" font-size="76" fill="#fff"><textPath href="#xt-mid-${side || 'c'}" startOffset="50%" text-anchor="middle">10 Days of Christmas ★ Coming Soon</textPath></text>
- <path d="M330 -40 Q600 10 960 -60" stroke="#E0AA2E" stroke-width="4" fill="none"/>${deer}<g class="xt-sleigh">${XT_SLEIGH}</g></g>
-<g class="xt-flakes" fill="#fff" opacity=".85">${flakes.map(() => '<circle/>').join('')}</g></svg>`;
-    const q = sel => box.querySelector(sel);
-    box._xt = { side, flakes, stars: [...box.querySelectorAll('.xt-stars circle')], flakeEls: [...box.querySelectorAll('.xt-flakes circle')], caps: [...box.querySelectorAll('.xt-cap')],
-      team: q('.xt-team'), rope: q('.xt-rope'), ban: q('.xt-ban'), mid: q('.xt-mid'), sleigh: q('.xt-sleigh'), deer: [...box.querySelectorAll('.xt-deer')] };
+${logo(1250, 520)}${logo(100, 100)}${logo(3920, 100)}
+<g class="xb-title" opacity="0" text-anchor="middle" fill="#fff" ${sh}><text x="2160" y="1150" ${ar} font-size="40" letter-spacing="12" fill="#F2CF7A">★ TORQUAY ACADEMY ★</text>
+ <text x="2160" y="1330" ${ch} font-size="170">10 Days of Christmas</text>
+ <text class="xb-sub1" x="2160" y="1420" ${ar} font-size="46" letter-spacing="3">MONDAY 7 TO FRIDAY 18 DECEMBER</text><text class="xb-sub2" x="2160" y="1420" ${ar} font-size="46" letter-spacing="3" opacity="0">BE IN SCHOOL EVERY DAY SO YOU DON’T MISS OUT!</text></g>
+<g class="xb-side" opacity="0" text-anchor="middle" fill="#fff" ${sh}><text x="600" y="1550" ${ar} font-size="50" letter-spacing="5" fill="#F2CF7A">ONE TREAT</text><text x="600" y="1670" ${ch} font-size="110">every school day</text>
+ <text x="3720" y="1550" ${ar} font-size="50" letter-spacing="5" fill="#F2CF7A">BE IN SCHOOL</text><text x="3720" y="1670" ${ch} font-size="110">so you don’t miss out!</text></g>
+<g class="xb-bs">${baubles}</g><g class="xb-spark"></g>
+${XB_SC.map(([x, y, w, hh]) => `<rect class="xb-dim" x="${x}" y="${y}" width="${w}" height="${hh}" fill="#020615" opacity="0"/>`).join('')}
+<g class="xt-flakes" fill="#fff" opacity=".85">${flakes.map(() => '<circle/>').join('')}</g>${cards}</svg>`;
+    const all = sel => [...box.querySelectorAll(sel)];
+    const bs = all('.xb-b'), tags = all('.xb-tag'), cardEls = all('.xb-card');
+    const spark = box.querySelector('.xb-spark');
+    spark.innerHTML = Array.from({ length: 26 }, (_, j) => `<path fill="${j % 3 ? '#F2CF7A' : '#fff'}"/>`).join('');
+    box._xt = { side, flakes, stars: all('.xt-stars circle'), flakeEls: all('.xt-flakes circle'), title: box.querySelector('.xb-title'), side2: box.querySelector('.xb-side'),
+      sub1: box.querySelector('.xb-sub1'), sub2: box.querySelector('.xb-sub2'), dims: all('.xb-dim'), spark, sparks: [...spark.children],
+      b: XB_POS.map(([x, y, r, s], i) => { const g = bs[i]; return { x, y, r, s, g, rib: g.querySelector('.xb-rib'), ball: g.querySelector('.xb-ball'), top: g.querySelector('.xb-top'), bot: g.querySelector('.xb-bot'),
+        num: g.querySelector('.xb-num'), tag: tags[i], card: cardEls[i], top0: XB_SC[s][1], cx: XB_SC[s][0] + XB_SC[s][2] / 2, cy: XB_SC[s][1] + XB_SC[s][3] / 2 }; }) };
   }
   box._xtTake = t;
   if (box._xtRun) return;
@@ -643,34 +689,50 @@ ${logo(1260, 520)}${logo(120, 110)}${logo(3240, 110)}
   const frame = () => {
     const take = box._xtTake;
     if (!box.isConnected || box.hidden || !take) { box._xtRun = false; return; }
-    // Seconds into this showing: from the synced clock, or the current minute when previewing a date and time.
+    // Seconds into this showing: from the synced clock (so all three TVs match), or the current minute when previewing.
     const now = syncedNow();
-    const sec = previewTime != null ? (now.getSeconds() % 30 + now.getMilliseconds() / 1000)
-      : ((now - new Date(effDay(now) + 'T' + take.at.padStart(5, '0') + ':00')) / 1000) % 30; // replays every 30 seconds (Adam, 27 Nov 2026)
-    xtDraw(box._xt, Math.max(0, sec));
+    const sec = previewTime != null ? now.getSeconds() + now.getMilliseconds() / 1000
+      : (now - new Date(effDay(now) + 'T' + take.at.padStart(5, '0') + ':00')) / 1000;
+    xtDraw(box._xt, Math.max(0, take.minutes > 1 ? sec % 60 : sec));
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
 }
 function xtDraw(X, t) {
-  X.stars.forEach(c => c.setAttribute('opacity', (.45 + .55 * Math.abs(Math.sin(t * 1.6 + +c.dataset.p))).toFixed(2)));
-  X.flakes.forEach(([fx, fy, r, v, p], i) => { const c = X.flakeEls[i]; c.setAttribute('cx', (fx + 30 * Math.sin(t * .8 + p)).toFixed(1)); c.setAttribute('cy', ((fy + t * v) % 2040).toFixed(1)); c.setAttribute('r', r); });
-  X.caps.forEach(g => g.setAttribute('opacity', Math.max(0, Math.min(1, (t - +g.dataset.at) / .8))));
-  const x = xtPathX(t), y = xtPathY(x), ang = Math.atan2(xtPathY(x + 20) - y, 20) * 180 / Math.PI;
-  X.team.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${ang.toFixed(2)}) scale(1.15)`);
-  X.team.style.display = x > 4320 + 1600 ? 'none' : '';
-  const pts = []; for (let i = 0; i <= 40; i++) pts.push([-90 - i * XT_BL / 40, 10 + Math.min(1, i / 6) * 22 * Math.sin(t * 6 - i * .35)]);
   const f = n => n.toFixed(1);
-  X.rope.setAttribute('d', `M-30 40 Q-60 50 ${f(pts[3][0])} ${f(pts[3][1] - 62)} M-30 40 Q-60 60 ${f(pts[3][0])} ${f(pts[3][1] + 62)}`);
-  const body = pts.slice(3), tail = pts[40];
-  X.ban.setAttribute('d', 'M' + body.map(([a, b]) => f(a) + ' ' + f(b - 62)).join(' L') + ` L${f(tail[0] - 50)} ${f(tail[1])} L` + body.slice().reverse().map(([a, b]) => f(a) + ' ' + f(b + 62)).join(' L') + 'Z');
-  X.mid.setAttribute('d', 'M' + body.slice().reverse().map(([a, b]) => f(a) + ' ' + f(b + 22)).join(' L'));
-  X.deer.forEach((u, k) => {
-    u.setAttribute('transform', `translate(${u.dataset.x},${f(+u.dataset.y + 10 * Math.sin(t * 9 + k * 1.3))})`);
-    const a = Math.sin(t * 9 + k * 1.3) * .7;
-    u.querySelector('.xt-legs').innerHTML = [[-40, 1], [-20, -1], [30, 1], [46, -1]].map(([lx, s2]) => `<path d="M${lx} 14 l${f(Math.sin(a * s2) * 46)} ${f(Math.cos(a * s2) * 46)}"/>`).join('');
+  X.stars.forEach(c => c.setAttribute('opacity', (.45 + .55 * Math.abs(Math.sin(t * 1.6 + +c.dataset.p))).toFixed(2)));
+  X.flakes.forEach(([fx, fy, r, v, p], i) => { const c = X.flakeEls[i]; c.setAttribute('cx', f(fx + 30 * Math.sin(t * .8 + p))); c.setAttribute('cy', f((fy + t * v) % 2040)); c.setAttribute('r', r); });
+  X.title.setAttribute('opacity', xbEase((t - 1.2) / 1).toFixed(2));
+  X.side2.setAttribute('opacity', (xbEase((t - 1.8) / 1) * (1 - xbEase((t - XB_INTRO - .2) / .6)) + xbEase((t - XB_END - .6) / 1)).toFixed(2));
+  X.sub1.setAttribute('opacity', t < XB_END ? 1 : 0); X.sub2.setAttribute('opacity', t < XB_END ? 0 : xbEase((t - XB_END - .3) / .6).toFixed(2));
+  const dimA = [0, 0, 0]; let sparked = false;
+  X.b.forEach((o, i) => {
+    const drop = xbBack((t - .2 - i * .14) / 1.1), ry = o.y + (1 - drop) * -1500, u = t - XB_INTRO - i * XB_D;
+    const wig = u > -.6 && u < .6 ? Math.sin(u * 22) * 8 * (1 - Math.abs(u) / .6) : 0;
+    const openA = xbEase((u - .5) / .45) * (1 - xbEase((u - 3.95) / .45));
+    const cardV = u < 3.8 ? xbBack((u - .65) / .6) : 1 - xbEase((u - 3.8) / .5);
+    dimA[o.s] = Math.max(dimA[o.s], (u < 2 ? xbEase((u - .4) / .5) : 1 - xbEase((u - 3.8) / .5)) * .62);
+    o.rib.setAttribute('d', `M${o.x} ${o.top0} L${o.x} ${f(ry - o.r * 1.25)}`);
+    o.g.setAttribute('transform', `rotate(${f(Math.sin(t * 1.3 + i * 1.7) * 2.5 + wig)} ${o.x} ${o.top0})`);
+    const pop = u > -.6 && u < .5 ? 1 + .08 * Math.sin((u + .6) * Math.PI / 1.1) : 1;
+    o.ball.setAttribute('transform', `translate(${o.x},${f(ry)}) scale(${pop.toFixed(3)})`);
+    o.top.setAttribute('transform', `translate(${f(-o.r * .6 * openA)},${f(-o.r * .9 * openA)}) rotate(${f(-40 * openA)} ${-o.r} 0)`);
+    o.bot.setAttribute('transform', `translate(0,${f(o.r * .55 * openA)}) rotate(${f(18 * openA)} ${o.r} 0)`);
+    o.num.setAttribute('opacity', (1 - openA).toFixed(2));
+    o.tagA = xbEase((u - 4.3) / .6);
+    if (u > .45 && u < 2.2) {
+      sparked = true; const k = (u - .45) / 1.75;
+      X.sparks.forEach((c, j) => { const a = j / 26 * Math.PI * 2 + i, d = o.r * (.3 + 2.6 * xbEase(k)) * (.7 + .3 * Math.sin(j * 3.1));
+        const px = o.x + Math.cos(a) * d, py = ry + Math.sin(a) * d + k * k * 120, s = (1 - k) * o.r * .12;
+        c.setAttribute('d', `M${f(px)} ${f(py - s * 2)} L${f(px + s * .5)} ${f(py - s * .5)} L${f(px + s * 2)} ${f(py)} L${f(px + s * .5)} ${f(py + s * .5)} L${f(px)} ${f(py + s * 2)} L${f(px - s * .5)} ${f(py + s * .5)} L${f(px - s * 2)} ${f(py)} L${f(px - s * .5)} ${f(py - s * .5)}Z`); });
+    }
+    const vis = u > .6 && u < 4.3;
+    o.card.setAttribute('opacity', vis ? xbCl(cardV * 1.6).toFixed(2) : 0);
+    if (vis) o.card.setAttribute('transform', `translate(${f(o.cx + (o.x - o.cx) * (1 - cardV))},${f(o.cy + (ry - o.cy) * (1 - cardV))}) scale(${(.08 + .92 * cardV).toFixed(3)})`);
   });
-  X.sleigh.setAttribute('transform', `translate(0,${f(-20 + 6 * Math.sin(t * 4))})`);
+  X.spark.style.display = sparked ? '' : 'none';
+  X.dims.forEach((d, k) => d.setAttribute('opacity', dimA[k].toFixed(2)));
+  X.b.forEach(o => o.tag.setAttribute('opacity', xbCl(o.tagA * (1 - dimA[o.s] * 1.2)).toFixed(2)));
 }
 // Fill a full-screen message (the TV's, or the copy over an editor preview) for takeover t on a year's screen.
 function fillTakeover(el, t, year) {
