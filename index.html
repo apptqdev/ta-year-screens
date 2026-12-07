@@ -246,7 +246,7 @@ table.lt th { color: var(--muted); font-size: .78rem; text-transform: uppercase;
 /* 10 Days of Christmas teaser: one snowy scene spread over the three TVs (Adam, 27 Nov 2026). */
 .takeover.xmasteaser { padding: 0; background: #0b1230; animation: to-in 1s ease-out; }
 .takeover.xmasteaser > :not(.to-xmas) { display: none; }
-.to-xmas { position: absolute; inset: 0; overflow: hidden; } .to-xmas svg { width: 100%; height: 100%; display: block; }
+.to-xmas { position: absolute; inset: 0; overflow: hidden; } .to-xmas svg { width: 100%; height: 100%; display: block; } .to-xmas video { width: 100%; height: 100%; display: block; object-fit: cover; background: #0b1230; }
 .efx { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: #111214; box-sizing: border-box; padding: 32px 40px; display: flex; flex-direction: column; gap: 18px; overflow: hidden; color: #F4F4F2; }
 .efx-top { display: flex; align-items: center; gap: 22px; } .efx-top .ta-logo { height: 90px; filter: invert(1); }
 .efx-yr { font: 700 80px/1 Arial, sans-serif; letter-spacing: -.02em; } .efx-eb { margin-left: auto; font-weight: 700; font-size: 28px; letter-spacing: .14em; text-transform: uppercase; color: #F2CF7A; }
@@ -621,7 +621,35 @@ const XB_SC = [[60, 60, 1080, 1920], [1200, 480, 1920, 1080], [3180, 60, 1080, 1
 const XB_INTRO = 3.2, XB_D = 4.6, XB_END = XB_INTRO + 10 * XB_D, XB_LEN = XB_END + 5;
 const xbEsc = s => s.replace(/&/g, '&amp;'), xbCl = v => Math.max(0, Math.min(1, v)), xbEase = v => 1 - Math.pow(1 - xbCl(v), 3);
 const xbBack = v => { v = xbCl(v); return 1 + 2.7 * Math.pow(v - 1, 3) + 1.7 * Math.pow(v - 1, 2); };
+// Adam's own 10 Days of Christmas videos (Adam, 7 Dec 2026): on a day listed here the Christmas slots play that day's
+// video on each TV (media/xmas/<name>-left|centre|right.mp4) in place of the baubles, looping in step on all three TVs.
+const XMAS_VIDEOS = { '2026-12-07': 'day1' };
+function xmasVideo(box, side, t, name) {
+  const src = 'media/xmas/' + name + '-' + (side || 'centre') + '.mp4';
+  if (box._vsrc !== src) {
+    box._xt = null; box._xtTake = null; box._vsrc = src;
+    box.innerHTML = `<video src="${src}" muted playsinline autoplay preload="auto"></video>`;
+  }
+  box._vTake = t;
+  const v = box.querySelector('video');
+  const sync = () => {
+    const take = box._vTake; if (!take || !v.duration) return;
+    const now = syncedNow();
+    const sec = previewTime != null ? now.getSeconds() + now.getMilliseconds() / 1000
+      : (now - new Date(effDay(now) + 'T' + take.at.padStart(5, '0') + ':00')) / 1000;
+    const want = Math.max(0, sec) % v.duration;
+    if (Math.abs(v.currentTime - want) > .4) v.currentTime = want;
+    if (v.paused) v.play().catch(() => {});
+  };
+  v.onloadedmetadata = sync; v.onended = sync;
+  clearInterval(box._vTimer);
+  box._vTimer = setInterval(() => { if (!box.isConnected || box.hidden || box._vsrc !== src) { clearInterval(box._vTimer); v.pause(); return; } sync(); }, 2000);
+  sync();
+}
 function xmasTeaser(box, side, t) {
+  const vid = XMAS_VIDEOS[effDay(new Date())];
+  if (vid) return xmasVideo(box, side, t, vid);
+  if (box._vsrc) { clearInterval(box._vTimer); box._vsrc = null; box.innerHTML = ''; }
   if (!box._xt || box._xt.side !== side) {
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const [x0, x1] = XT_RECT[side] || XT_RECT[''], inView = x => x > x0 - 300 && x < x1 + 300;
