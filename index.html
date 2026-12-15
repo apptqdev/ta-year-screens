@@ -623,7 +623,7 @@ const xbEsc = s => s.replace(/&/g, '&amp;'), xbCl = v => Math.max(0, Math.min(1,
 const xbBack = v => { v = xbCl(v); return 1 + 2.7 * Math.pow(v - 1, 3) + 1.7 * Math.pow(v - 1, 2); };
 // Adam's own 10 Days of Christmas videos (Adam, 7 Dec 2026): on a day listed here the Christmas slots play that day's
 // video on each TV (media/xmas/<name>-left|centre|right.mp4) in place of the baubles, looping in step on all three TVs.
-const XMAS_VIDEOS = { '2026-12-07': 'day1', '2026-12-08': 'day2', '2026-12-09': 'day3', '2026-12-10': 'day4', '2026-12-11': 'day5', '2026-12-14': 'day6' };
+const XMAS_VIDEOS = { '2026-12-07': 'day1', '2026-12-08': 'day2', '2026-12-09': 'day3', '2026-12-10': 'day4', '2026-12-11': 'day5', '2026-12-14': 'day6', '2026-12-15': 'day7' };
 function xmasVideo(box, side, t, name) {
   const src = 'media/xmas/' + name + '-' + (side || 'centre') + '.mp4';
   if (box._vsrc !== src) {
